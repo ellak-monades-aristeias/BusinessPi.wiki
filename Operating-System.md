@@ -32,3 +32,61 @@
     `sudo dd if=bananian-1504.img of=/dev/disk9 bs=1M && diskutil eject disk9`
 
 [Πηγή Οδηγού](https://www.bananian.org/download)
+
+# Σύνδεση και πρώτη εκκίνηση
+
+Αφού έχετε ολοκληρώσει την εγγραφή του λειτουργικού συστήματος στην SD κάρτα, τώρα μένει:
+
+1. Συνδέστε την Κάρτα SD στο Pi board
+2. Συνδέστε το καλώδιο δικτύου στο Pi board και την άλλη άκρη σε μια θύρα του router σας
+3. Συνδέστε την παροχή ρεύματος στο Pi Board σας (MicroUSB 28/24 AWG καλώδιο 2Αmp/5V DC)
+
+Το σύστημα θα εκκινήσει άμεσα και θα δείτε τα χαρακτηριστικά led να αναβοσβήνουν. Το Pi Board είναι ρυθμισμένο να λαμβάνει αυτόματα μια IP που θα έχει αναθέσει ο DHCP Server του router σας. 
+Ενδεικτικά για να εντοπίσετε την IP του board σας μπορείτε να συνδεθείτε στο router σας μέσω του browser του υπολογιστή σας (διαβάστε το manual του μοντέλου του router σας) γράφοντας στην διεύθυνση του browser σας την IP του router σας (θα έχει την μορφή 192.168.1.0). Αφού συνδεθείτε στις βρείτε την DHCP list που θα περιλαμβάνει όλα τα IP που έχουν ανατεθεί απο το router.
+Εναλλακτικά μπορείτε σε περιβάλλον Linux να χρησιμοποιείσετε το λογισμικό Arp-Scan :
+
+`sudo arp-scan -l -v`
+
+το αποτέλεσμα της εντολής θα επιστρέψει κάτι που μοιάζει με το παρακάτω
+
+```
+Interface: wlan0, datalink type: EN10MB (Ethernet)
+Using 10.3.2.0:255.255.255.0 for localnet
+Starting arp-scan 1.8.1 with 256 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+10.3.2.8	ec:1a:59:87:60:b8	(Unknown)
+10.3.2.40	10:60:4b:4e:09:73	(Unknown)
+---	Pass 1 complete
+10.3.2.88	02:4f:0b:42:97:35	(Unknown)
+---	Pass 2 complete`
+```
+
+Για την σύνδεση με τον Pi Board θα χρειαστείτε τερματικό περιβάλλον ικανό να εκτελεί SSH συνδέσεις (Επισκεφθείτε την επίσημη ιστοσελίδα η την κοινότητα που αντιστοιχεί στο λειτουργικό του υπολογιστή σας για περισσότερες πληροφορίες). Μια από τις IP που αναφέρονται είτε στην λίστα DHCP του router σας είτε στη επιστροφή που έδωση η εντολή `arp-scan` είναι του η IP του Pi board σας οπότε μπορείτε αν δοκιμάσετε να συνδεθείτε με SSH σε μια απο αυτές.
+
+> Το _όνομα χρήστη_ είναι **root** και το _password_ είναι **pi** (το οποίο θα πρέπει να το αλλάξετε για λόγους ασφαλείας)
+
+Αν απορριφθεί η σύνδεση συνεχίζετε με την επόμενη IP. Παράδειγμα: 
+
+```
+semin@debian:~$ ssh root@10.3.2.40
+ssh: connect to host 10.3.2.40 port 22: Connection refused
+
+semin@debian:~$ ssh root@10.3.2.88
+The authenticity of host '10.3.2.88 (10.3.2.88)' can't be established.
+RSA key fingerprint is SHA256:epMOnRf1EN+l7M6FaSd1Qkvsu9bvx6k2v20mSnYX8LE.
+Are you sure you want to continue connecting (yes/no)? yes (εδώ πληκτορλογείτε yes και πατάτε enter)
+Warning: Permanently added '10.3.2.88' (RSA) to the list of known hosts.
+
+root@10.3.2.88's password: 
+Linux bananapi 3.4.104-bananian #1 SMP PREEMPT Mon Apr 6 18:25:40 UTC 2015 armv7l
+
+------------------------------------------------------------------------ 
+Welcome to Bananian Linux!
+For news and updates check: https://www.bananian.org
+Any questions? Read the FAQ first: https://www.bananian.org/faq
+
+Run 'bananian-config' to set up Bananian Linux
+Run 'bananian-update' to check for distribution updates
+------------------------------------------------------------------------
+root@bananapi ~ #
+```
+Εφόσον δείτε την επιστροφή `root@bananapi ~ #` είστε πλέον συνδεδεμένοι στο λειτουργικό σύστημα του Pi board σας, όπου μπορείτε να εκτελείτε όλες τις διαθέσιμες εργασίες που παρέχει ένα [Debian GNU/Linux](https://www.debian.org/index.el.html) λειτουργικό σύστημα.
