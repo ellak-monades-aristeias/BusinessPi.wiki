@@ -1,4 +1,5 @@
 # Banana Pi M1
+![BPI-M1](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/BPI-M1.jpg)
 
 Για τις ανάγκες του έργου έγινε εκτεταμένη έρευνα αγοράς για να επιλέξουμε τον ιδανικό συνδυασμό hardware και software ώστε να πληρεί τις εξής προϋποθέσεις : 
 
@@ -23,3 +24,19 @@
 Τέλος υπάρχει και το **Bananian** το οποίο είναι μια βελτιστοποιημένη έκδοση του λειτουργικού συστήματος Debian GNU/Linux για την πλατφόρμα του Banana Pi.
 
 ## Τεχνικές προδιαγραφές
+
+Οι τεχνικές προδιαγραφές του Banana Pi M1 έχουν ως εξής:
+![BPI-M1-Specs](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/BPI-M1-Specs.png)
+
+Οι θέσεις των προδιαγραφών που αναφέρονται στον παραπάνω πίνακα μπορούν να εντοπιστούν στο Banana Pi στην παρακάτω εικόνα :
+
+![m1int-front-back](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/m1int-front-back.jpg)
+
+Για τις ανάγκες του έργου χρησιμοποιήσαμε επίσης:
+- μια SD Card Class 10 (για τις ανάγκες του OS/Software Stack)
+- καλώδιο MicroUSB (για παροχή ρεύματος)
+- καλώδιο δικτύου (για σύνδεση στο υφιστάμενο δίκτυο/internet)
+
+τα οποία φαίνονται στην παρακάτω εικόνα όπως είναι συνδεδεμένα και [επί το έργον](http://businesspi.github.io/epi-to-ergon.html)
+
+![bananapi-businesspi-development](http://businesspi.github.io/images/bananapi-businesspi-development.jpg)
