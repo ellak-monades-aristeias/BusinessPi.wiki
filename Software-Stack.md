@@ -27,11 +27,10 @@
 
 #### Λογισμικό
 
-Το λειτουργικό σύστημα είναι παρέχει προεγκατεστημένα τα εξής λογισμικά
-
+Το λειτουργικό σύστημα παρέχει προεγκατεστημένα τα εξής λογισμικά
+- VTiger CRM (Διαχείριση Πελατολογίου και Προϊόντων/Υπηρεσιών) 
 - htop (παρακολούθηση του συστήματος)
 - bwm-ng (παρακολούθηση bandwith)
 - screen (terminal multiplexer)
 - bananian-config: ορισμός timezone, locales, hostname, root password, video acceleration, hardware platform, OTG port και επέκταση συστήματος αρχείων (για να ρυθμίσετε το σύστημα αρχείων να καταλαμβάνει όλη την κάρτα SD)
-- bananian-update: αναβάθμιση του Bananian σε νέα έκδοση του λειτουργικού without losing any data or settings.
- 
+- bananian-update: αναβάθμιση του Bananian σε νέα έκδοση του λειτουργικού.
