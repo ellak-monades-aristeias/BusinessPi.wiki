@@ -1,6 +1,7 @@
 # Καλωσήρθατε στο wiki το BusinessPi!
 
 ![Open Data](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/Open-data.jpg)
+
 [Open data](http://www.flickr.com/photos/opensourceway/5538036200/in/photostream/) / opensourceway / [CC BY-SA](http://creativecommons.org/licenses/by-sa/2.0/)
 
 Το Wiki αυτό συντάχθηκε με σκοπό να καταγράψει και να μεταδώσει γνώσεις σχετικά:
