@@ -1,3 +1,5 @@
+![Software Stack](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/software-stack.png)
+
 # Συνοπτική περιγραφή
 
 Το λειτουργικό σύστημα του έργου BusinessPi αποτελείται απο:
