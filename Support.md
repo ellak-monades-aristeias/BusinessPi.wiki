@@ -1,3 +1,5 @@
+![support](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/support.png)
+
 # Επικοινωνία - Συζήτηση
 
 Για συζήτηση, αίτημα για συμμετοχή, η για να θέσετε ένα ερώτημα παρακαλώ επισκεφθείτε την σελίδα:
