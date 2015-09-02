@@ -43,6 +43,12 @@
 
 ## Ρύθμιση του BusinessPi
 
+Οι ρυθμίσεις που θα πρέπει να κάνετε είναι οι εξής:
+
+1. [Αρχικές Ρυθμίσεις λειτουργικού συστήματος](#%CE%91%CF%81%CF%87%CE%B9%CE%BA%CE%AD%CF%82-%CE%A1%CF%85%CE%B8%CE%BC%CE%AF%CF%83%CE%B5%CE%B9%CF%82-%CE%BB%CE%B5%CE%B9%CF%84%CE%BF%CF%85%CF%81%CE%B3%CE%B9%CE%BA%CE%BF%CF%8D-%CF%83%CF%85%CF%83%CF%84%CE%AE%CE%BC%CE%B1%CF%84%CE%BF%CF%82)
+2. [Ρύθμιση Στατικής IP για το BusinessPi](#%CE%A1%CF%8D%CE%B8%CE%BC%CE%B9%CF%83%CE%B7-%CE%A3%CF%84%CE%B1%CF%84%CE%B9%CE%BA%CE%AE%CF%82-ip-%CE%B3%CE%B9%CE%B1-%CF%84%CE%BF-businesspi)
+3. [Ρύθμιση αναγνώρισης του Domain τοu BusinessPi](#%CE%A1%CF%8D%CE%B8%CE%BC%CE%B9%CF%83%CE%B7-%CE%B1%CE%BD%CE%B1%CE%B3%CE%BD%CF%8E%CF%81%CE%B9%CF%83%CE%B7%CF%82-%CF%84%CE%BF%CF%85-domain-%CF%84%CE%BFu-businesspi)
+
 #### Αρχικές Ρυθμίσεις λειτουργικού συστήματος
 
 Συνδεθείτε στο BusinessPi χρησιμοποιώντας την IP του BusinessPi. [βλέπε Εύρεση IP](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Operating-System#%CE%95%CF%8D%CF%81%CE%B5%CF%83%CE%B7-ip-%CF%84%CE%BF%CF%85-pi-board)
