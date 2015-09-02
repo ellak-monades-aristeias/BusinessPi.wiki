@@ -10,9 +10,9 @@
 #### Bananian Linux
 
 Το Bananian Linux παρέχει προεγκατεστημένα τα εξής:
-- Μινιμαλιστικό Debian 7 (Wheezy) armhf εικόνα δίσκου (Image)
+- Μινιμαλιστικό Debian 7 (Wheezy) armhf
 - Επίσημα αποθετήρια του Debian
-- Linux kernel: 3.4.x
+- Linux kernel: 3.4.x (sunxi-linux)
 - Σύστημα init: SysVinit 
 - zsh (κέλυφος με ρυθμίσεις απο το http://grml.org/zsh/, το κέλυφος bash είναι επίσης διαθέσιμο)
 
@@ -36,3 +36,100 @@
 - screen (terminal multiplexer)
 - bananian-config: ορισμός timezone, locales, hostname, root password, video acceleration, hardware platform, OTG port και επέκταση συστήματος αρχείων (για να ρυθμίσετε το σύστημα αρχείων να καταλαμβάνει όλη την κάρτα SD)
 - bananian-update: αναβάθμιση του Bananian σε νέα έκδοση του λειτουργικού.
+
+# Οδηγίες χρήσης
+
+Παρακάτω ακολουθεί οδηγός πρώτης ρύθμισης και χρήσης λογισμικού. Για την χρήση του λογισμικού Vtiger που έρχεται προεγκατεστιμένο στο BusinessPi θα πρέπει να ρυθμίσετε τον υπολογιστή σας να αναγνωρίζει το domain του BusinessPi αλλά και να θέσετε μια στατική IP στο BusinessPi
+
+## Ρύθμιση του BusinessPi
+
+#### Αρχικές Ρυθμίσεις λειτουργικού συστήματος
+
+Συνδεθείτε στο BusinessPi χρησιμοποιώντας την IP του BusinessPi. [βλέπε Εύρεση IP](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Operating-System#%CE%95%CF%8D%CF%81%CE%B5%CF%83%CE%B7-ip-%CF%84%CE%BF%CF%85-pi-board)
+
+```
+ssh root@<IP-Τοu-BusinessPi>
+```
+Ο κωδικός σύνδεση είναι : **businesspi** (τον οποίο τον αλλάξετε αμέσως μετά).
+Έπειτα εκτελέστε της εντολή
+
+```
+bananian-config 
+```
+και απαντήστε στις ερωτήσεις όπως παρακάτω:
+
+1. Αλλαγή **root password** : Υ (αλλάξτε τον κωδικό)
+2. Τime zone : Ν
+3. Character set : N
+4. Hostname : N (είναι προορισμένη σε vtiger )
+5. Video acceleration : N (Απαντήστε θετικά ΜΟΝΟ αν σκοπεύετε να συνδέσετε οθόνη στο BananaPi σας )
+6. USB OTG status : N
+7. Size of the root file system : Y - (Για να επεκταθεί το σύστημα αρχείων στο μέγεθος της κάρτας SD)
+
+Η ρύθμιση έχει ολοκληρωθεί. 
+
+#### Ρύθμιση Στατικής IP για το BusinessPi
+
+Πριν όμως κάνουμε επανεκκίνηση το σύστημα θα πρέπει να ρυθμίσουμε μια στατική IP ώστε να μην χρειάζεται κάθε φορά να ψάχνουμε την IP του board μας επειδή ο DHCP λαμβάνει αυτόματα την IP απο το rooter μας.  
+
+Θα χρειαστεί να επεξεργαστούμε το αρχείο `/etc/network/interfaces`
+
+```
+root@vtiger ~ # nano /etc/network/interfaces
+
+# interfaces(5) file used by ifup(8) and ifdown(8)
+auto lo
+iface lo inet loopback
+
+auto eth0
+
+# dhcp configuration 
+# iface eth0 inet dhcp (<--- ΕΔΩ βάζουμε # στην αρχή)
+
+# static ip configuration ( Συμπληρώνουμε όπως παρακάτω)
+iface eth0 inet static
+        address 192.168.10.200 
+        netmask 255.255.255.0
+        gateway 192.168.10.1
+``` 
+Για την τιμή που θα βάλετε στην **address**, **netmask** και gateway** θα πρέπει να δείτε ποιες είναι οι σωστές από τις ρυθμίσεις του router σας ή απο τον υπολογιστή σας (πληροφορίες δικτύου). Θα πρέπει να προσέξετε να μην βάλετε κάποια IP στην τιμή `address` για να μην προκληθεί διένεξη των διευθύνσεων. 
+
+Αποθηκεύστε το αρχείο και κλείστε το. Μια τελευταία ρύθμιση είναι να προσθέσετε την στατική IP και στο `/etc/hosts` αρχείο.
+
+```
+root@vtiger ~ # nano /etc/hosts
+
+127.0.0.1	localhost
+127.0.1.1	vtiger.businesspi.local	     vtiger
+192.168.10.200	vtiger.businesspi.local	     vtiger
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+```
+Αποθηκεύστε το αρχείο και κλείστε το. Επιτα κάντε επανεκκίνηση του συστήματος :
+
+```
+shutdown -r now
+```
+
+#### Ρύθμιση αναγνώρισης του Domain τοu BusinessPi
+
+Ο υπολογιστής απο τον οποίο συνδέεστε στον BusinessPi σας θα πρέπει να ρυθμιστεί ώστε να αναγνωρίζει το domain του BusinessPi.
+
+Ανάλογα με το λειτουργικό σας σύστημα θα χρειαστεί να βρείτε και να ανοίξετε το αρχείο **hosts** και να **βάλετε την IP** που θέσατε για το Board σας και να γράψετε δίπλα το Domain **vtiger.businesspi.local** όπως κάνατε παραπάνω στο αρχείο `/etc/hosts` του board σας.
+
+![Hosts file location in OS](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/hosts-file-location-os.jpg)
+
+Επαναλάβετε την ίδια διαδικασία σε όσους υπολογιστές στο εταιρικό σας δίκτυο διαθέτετε και επιθυμείτε να χρησιμοποιούν το Vtiger του BusinessPi.
+
+Πλέον μπορείτε να συνδέεστε και όπως παρακάτω (χωρίς χρήση IP):
+
+```
+ssh root@vtiger.businesspi.local
+```
+
+## Ρύθμιση του Vtiger
+
+Η πρώτη ρύθμιση του Vtiger ξεκινάει με την πρώτη επίσκεψη στο domain http://vtiger.businesspi.local
