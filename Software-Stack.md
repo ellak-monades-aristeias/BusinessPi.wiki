@@ -5,6 +5,7 @@
   - [Bananian Linux](#bananian-linux)
   - [Υπηρεσίες](#Υπηρεσίες)
   - [Λογισμικό](#Λογισμικό)
+    - [VtigerCRM](#vtigercrm)
 - [Πρώτη ρύθμιση](#Πρώτη-ρύθμιση)
   - [Ρύθμιση του BusinessPi](#Ρύθμιση-του-businesspi)
     - [Αρχικές Ρυθμίσεις λειτουργικού συστήματος](#Αρχικές-Ρυθμίσεις-λειτουργικού-συστήματος)
@@ -33,7 +34,7 @@
 
 Το λειτουργικό σύστημα είναι προρυθμισμένο να παρέχει στους χρήστες του δικτύου τις εξής υπηρεσίες
 - SSH server (user/pass: root/businesspi)
-- apache server (παρέχει μέσω του /var/www/* και http://<ip το banana pi σας>. για την IP βλέπε [Εύρεση IP του Banana Pi](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Operating-System#%CE%95%CF%8D%CF%81%CE%B5%CF%83%CE%B7-ip-%CF%84%CE%BF%CF%85-pi-board)  ) 
+- apache server 
 - mysql server (user/pass: root/businesspi)
 - lm-sensors (θερμοκρασίες)
 - NTP server
@@ -49,6 +50,35 @@
 - screen (terminal multiplexer)
 - bananian-config: ορισμός timezone, locales, hostname, root password, video acceleration, hardware platform, OTG port και επέκταση συστήματος αρχείων (για να ρυθμίσετε το σύστημα αρχείων να καταλαμβάνει όλη την κάρτα SD)
 - bananian-update: αναβάθμιση του Bananian σε νέα έκδοση του λειτουργικού.
+
+###### VtigerCRM
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen8.jpg)
+
+Το Vtiger είναι ένα ελεύθερο και ανοιχτού κώδικα ([βλέπε Vtiger Open Source](https://www.vtiger.com/open-source/)) εταιρικό λογισμικό που εντάσσεται στην κατηγορία λογισμικών "Διαχείρισης Πελατειακών Σχέσεων" CRM και είναι ήδη προεγκατεστημένο στο BusinessPi. 
+ 
+Η Διαχείριση Πελατειακών Σχέσεων (CRM) είναι μία ευρέως εφαρμοσμένη στρατηγική για την διαχείριση των αλληλεπιδράσεων μιας επιχείρησης με πελάτες, συμβολαιούχους πελάτες και προοπτικές πωλήσεων. Το Vtiger χρησιμοποιείται για να οργανώσει, αυτοματοποιήσει και να συγχρονίσει διεργασίες – κυρίως δραστηριότητες πωλήσεων, αλλά και αυτές που αφορούν το μάρκετινγκ, την εξυπηρέτηση πελατών και την τεχνική υποστήριξη μιας επιχείρησης. 
+
+Οι γενικοί στόχοι του Vtiger είναι να βοηθήσει σε όλες τις εργασίες που έχουν να κάνουν με την εύρεση, προσέλκυση και απόκτηση νέων συμβολαιούχους πελάτες, να διατηρήσει αυτούς που η επιχείρηση ήδη έχει, να δελεάσει πρώην πελάτες να έρθουν πίσω, και να μειώσει το κόστος του μάρκετινγκ και της εξυπηρέτησης πελατών. 
+
+Οι δυνατότητες που παρέχει απευθύνονται σε όλες τις επιχειρήσεις που κάνουν πώληση προϊόντων ή υπηρεσιών αλλά και εταιρίες συμβούλων, δικηγόρων, ιατρών, λογιστών, ασφαλιστών και άλλων.
+
+Συνοπτικά περιλαμβάνει:
+
+- Ημερολόγιο
+- Διαχείριση Email
+- Πελατολόγιο / Ιστορικό συναλλαγών
+- Διαχείριση Προωθητικών ενεργειών
+- Τιμολόγηση
+- Διαχείριση Έργων 
+- Αναφορές / Στατιστικά δεδομένα
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen9.jpg)
+
+Σας συστήνουμε ανεπιφύλακτα να μελετήσετε τον επίσημο οδηγό χρήσης του Vtiger <https://wiki.vtiger.com/vtiger6/index.php/Main_Page> . Να σημειώσουμε ότι στον οδηγό πολλές φορές μπορεί να αναφέρονται για το Online Vtiger ή ως On-demand Vtiger, το οποίο είναι η online έκδοση που προσφέρεται ως ενοικιαζόμενη υπηρεσία από την εταιρία Vtiger.
+
+Τέλος να αναφέρουμε ότι έχουμε εξελληνισμένο το Vtiger 6 και μπορείτε να προσθέσετε το πακέτο ελληνικής γλώσσας μέσα απο το CRM σας . Επισκεφθείτε το επίσημο [Vtiger Marketpalce](https://marketplace.vtiger.com/app/listings?id=51) για να δείτε λεπτομέρειες.
+
 
 # Πρώτη ρύθμιση
 
@@ -152,3 +182,31 @@ ssh root@vtiger.businesspi.local
 ## Ρύθμιση του Vtiger
 
 Η πρώτη ρύθμιση του Vtiger ξεκινάει με την πρώτη επίσκεψη στο domain http://vtiger.businesspi.local
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen1.jpg)
+
+Αφού πατήσετε **Install** το Vtiger θα ελέγξει αν όλες οι προαπαιτούμενες ρυθμίσεις του συστήματος είναι έγκυρες. 
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen2.jpg)
+
+Εφόσον όλα είναι εντάξει πατήστε **Next** για να συμπληρώσετε τα στοιχεία του διαχειριστή Vtiger, τα στοιχεία εισόδου στην βάση δεδομένων MySQL (από προεπιλογή είναι : root/businesspi ) και το νόμισμα. Εάν δεν έχετε δημιουργήσει βάση δεδομένων από πριν, τότε κάντε κλικ στο κουτάκι "Create New Database" και εισάγετε τα στοιχεία εισόδου διαχειριστή της βάσης (root).
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen3.jpg)
+
+Εφόσον όλα τα στοιχεία που δώσατε είναι ορθά, η εγκατάσταση θα ξεκινήσει μόλις πατήσετε **Next**. Η εγκατάσταση και ρύθμιση της βάση μπορεί να πάρει αρκετά λεπτά.
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen4.jpg)
+
+Μόλις ολοκληρωθεί η παραπάνω διαδικασία, θα ερωτηθείτε ποιες δυνατότητες του Vtiger θέλετε να είναι εξαρχής ενεργοποιημένες. Επιλέξτε αυτά που σας ενδιαφέρουν ή αρμόζουν στην ιδιότητα της επιχείρησης σας και πατήστε **Next**. Η ρύθμιση των επιπλέον διαθέσιμων δυνατοτήτων μπορεί να γίνει και μετά την εγκατάσταση, στις ρυθμίσεις του CRM.
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen5.jpg)
+
+Μόλις ολοκληρωθεί η ενεργοποίηση των δυνατοτήτων, το Vtiger θα σας συνδέσει αυτόματα ως διαχειριστή όπου θα κάνετε την πρώτη ρύθμιση του λογαριασμού του διαχειριστή. 
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen6.jpg)
+
+Είστε έτοιμοι ! Τώρα μπορείτε κάνοντας κλικ στο "Γρανάζι" δεξιά επάνω, να επιλέξετε "CRM Settings" για να προσθέσετε νέες δυνατότητες, νέους χρήστες, ομάδες, ρυθμίσεις αναφορών κ.α.
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/vtigerinstall-screen7.jpg)
+
+Σας συστήνουμε ανεπιφύλακτα να μελετήσετε τον επίσημο οδηγό χρήσης του Vtiger <https://wiki.vtiger.com/vtiger6/index.php/Main_Page> . Να σημειώσουμε ότι στον οδηγό πολλές φορές μπορεί να αναφέρονται για το Online Vtiger ή ως On-demand Vtiger, το οποίο είναι η online έκδοση που προσφέρεται ως ενοικιαζόμενοι υπηρεσία από την εταιρία Vtiger. 
