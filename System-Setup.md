@@ -5,9 +5,9 @@ HUMANWINE [Public domain] via [Wikimedia Commons](https://commons.wikimedia.org/
 ---
 **Περιεχόμενα**
 - [Εγκατάσταση Λειτουργικού](#Εγκατάσταση-Λειτουργικού)
-  - [Linux](#linux)
-  - [Windows](#windows)
-  - [MacOS X](#macos-x)
+  - [Απο Linux](#linux)
+  - [Απο Windows](#windows)
+  - [Απο MacOS X](#macos-x)
 - [Σύνδεση και πρώτη εκκίνηση](#Σύνδεση-και-πρώτη-εκκίνηση)
   - [Εύρεση IP του Pi board](#Εύρεση-ip-του-pi-board)
   - [Σύνδεση με SSH στο Pi Board](#Σύνδεση-με-ssh-στο-pi-board)
@@ -122,7 +122,7 @@ root@bananapi ~ #
 
 # Πρώτη ρύθμιση
 
-Παρακάτω ακολουθεί οδηγός πρώτης ρύθμισης. Για την χρήση του λογισμικού Vtiger που έρχεται προεγκατεστιμένο στο BusinessPi θα πρέπει να ρυθμίσετε τον υπολογιστή σας να αναγνωρίζει το domain του BusinessPi αλλά και να θέσετε μια στατική IP στο BusinessPi
+Για την χρήση του λογισμικού Vtiger που έρχεται προεγκατεστιμένο στο BusinessPi θα πρέπει να ρυθμίσετε τον υπολογιστή σας να αναγνωρίζει το domain του BusinessPi αλλά και να θέσετε μια στατική IP στο BusinessPi
 
 ## Ρύθμιση του BusinessPi
 
@@ -146,7 +146,7 @@ bananian-config
 1. Αλλαγή **root password** : Υ (αλλάξτε τον κωδικό)
 2. Τime zone : Ν
 3. Character set : N
-4. Hostname : N (είναι προορισμένη σε vtiger )
+4. Hostname : N
 5. Video acceleration : N (Απαντήστε θετικά ΜΟΝΟ αν σκοπεύετε να συνδέσετε οθόνη στο BananaPi σας )
 6. USB OTG status : N
 7. Size of the root file system : Y - (Για να επεκταθεί το σύστημα αρχείων στο μέγεθος της κάρτας SD)
