@@ -17,7 +17,7 @@
 
 # Δημιουργία εταιρικού διακομιστή σε Pi board
 
-Η ενότητα αυτή περιλαμβάνει όλα όσα χρειάζεται να γνωρίζει ο αναγνώστης σχετικά με την "κλωνοποίηση" του έργου BusinessPi. Απευθύνεται με λίγα λόγια σε όσους επιθυμούν να αγοράσουν τον ίδιο εξοπλισμό ή παρεμφερή, να εγκαταστήσει συμβατή διανομή και να εγκαταστήσουν το λογισμικό που περιλαμβάνεται στο BusinessPi με στόχο την δημιουργία χαμηλού κόστους εταιρικού διακομιστή για την νεοφυή εταιρεία του.
+Η ενότητα αυτή περιλαμβάνει όλα όσα χρειάζεται να γνωρίζει ο αναγνώστης σχετικά με την "κλωνοποίηση" του έργου BusinessPi. Απευθύνεται με λίγα λόγια σε όσους επιθυμούν να αγοράσουν τον ίδιο ή παρεμφερή εξοπλισμό, να εγκαταστήσουν συμβατή διανομή και να εγκαταστήσουν το λογισμικό που περιλαμβάνεται στο BusinessPi με στόχο την δημιουργία χαμηλού κόστους εταιρικού διακομιστή για την νεοφυή εταιρεία τους.
 
 ## Εισαγωγή
 
@@ -118,7 +118,7 @@
 ```
 ssh user@ip-οf-board
 ```
-Όπου **user** είναι το προεπιλεγμένο όνομα του χρήστη της διανομής που επιλέξατε και κάνατε εγκατάσταση και το **ip-οf-board** είναι η IP του board σας όπως διαβάσατε στον οδηγο [[Εύρεση IP|System Setup#Εύρεση-ip-του-pi-board]]
+Όπου **user** είναι το προεπιλεγμένο όνομα του χρήστη της διανομής που επιλέξατε και κάνατε εγκατάσταση και το **ip-οf-board** είναι η IP του board σας όπως διαβάσατε στον οδηγό [[Εύρεση IP|System Setup#Εύρεση-ip-του-pi-board]]
 
 Έπειτα θα πρέπει να κάντε λήψη του λογισμικού αυτόματης εγκατάστασης:
 
@@ -163,9 +163,121 @@ sudo ./businesspi-vtiger-installer.sh
 
 Επομένως τώρα μπορείτε με βάση τις οδηγίες [[System-Setup Ρυθμιση Στατικής IP και Domain|System Setup#Ρύθμιση-Στατικής-ip-για-το-businesspi]] να συνδεθείτε στο Vtiger CRM του board σας. 
 
+Αφού συνδεθείτε από τον browser του υπολογιστή σας στο <http://vtiger.businesspi.local> ακολουθήστε τις οδηγίες [[Ρύθμισης του Vtiger|System-Setup#Ρύθμιση-του-vtiger]].
+
 #### Χειροκίνητη εγκατάσταση
 
+Αφού συνδεθείτε στο board σας ενημερώστε το σύστημά σας:
+
+```
+sudo apt-get update && sudo apt-get -y upgrade
+```
+
+Αλλάξτε το Hostname του συστήματος σε **vtiger** 
+
+```
+sudo cp /etc/hostname /etc/hostname.origin
+sudo echo 'vtiger' > /etc/hostname
+```
+και το domain σε **vtiger.businesspi.local** ώστε το board σας να διαθέτει [FQDN](https://en.wikipedia.org/wiki/Fully_qualified_domain_name)
+
+```
+sudo nano /etc/hosts
+
+127.0.0.1	localhost.localdomain	localhost
+127.0.1.1   	vtiger.businesspi.local vtiger
+::1		localhost ip6-localhost ip6-loopback
+fe00::0		ip6-localnet
+ff00::0		ip6-mcastprefix
+ff02::1		ip6-allnodes
+ff02::2		ip6-allrouters
+```
+Ενεργοποιείστε τις νέες ρυθμίσεις
+
+```
+invoke-rc.d hostname.sh start
+```
+
+Ελέγξτε οτι είναι σωστές με την παρακάτω εντολή να επιστέφει **vtiger.businesspi.local**
+
+```
+hostname -f
+``` 
+
+Εγκαταστήστε τις υπηρεσίες Apache, MySQL και τις απαραίτητες για το Vtiger βιβλιοθήκες:
+
+```
+sudo apt-get -y install apache2 libapache2-mod-php5 mysql-server php5-mysql php5-imap php5-xmlrpc php5-gd php5-curl apache2-utils libgd-tools
+```
+
+Εκτελέστε τον οδηγό ασφάλειας MySQL και απαντήστε στις ερωτήσεις
+
+```
+sudo mysql_secure_installation
+```
+
+Κάντε λήψη το Vtiger CRM 6.3.0
+
+```
+wget http://sourceforge.net/projects/vtigercrm/files/vtiger%20CRM%206.3.0/Core%20Product/vtigercrm6.3.0.tar.gz
+```
+
+Καντε εξαγωγή του αρχείου, μεταφορά στον φάκελο του webserver και ρυθμίστε τα δικαιώματα χρήσης και εκτέλεσής του από τον Web Server
+
+```
+tar -xvzf vtigercrm6.3.0.tar.gz
+rm /var/www/index.html
+mv vtigercrm /var/www/vtigercrm
+chmod -R 775 /var/www/vtigercrm
+chown -R www-data:www-data /var/www/vtigercrm
+```
+
+Ρυθμίστε την PHP με βάση τις προδιαγραφές που απαιτούνται απο το Vtiger CRM [βλέπε Vtiger PHP Configuration](https://wiki.vtiger.com/index.php/Installation_with_LAMP)
+
+```
+sudo cp /etc/php5/apache2/php.ini /etc/php5/apache2/php.ini.origin
+sudo nano /etc/php5/apache2/php.ini
+```
+Δημιουργήστε και ρυθμίστε το vhost αρχείο **vtigercrmapache** για Vtiger 
+
+```
+sudo nano /etc/apache2/sites-available/vtigercrmapache
 
 
+<VirtualHost *:80>
+    ServerName vtiger.businesspi.local
+    DocumentRoot /var/www/vtigercrm
+    <Directory /var/www/vtigercrm>
+                Options FollowSymLinks
+                AllowOverride None
+    </Directory>
+    # Possible vaues include: debug, info, notice, warn, error, crit,
+    # alert, emerg.
+    LogLevel warn
+    ErrorLog /var/log/apache2/vtigercrm-error.log
+    CustomLog /var/log/apache2/vtigercrm-access.log combined
+    ServerSignature Off
 
-- [Επίλογος](#Επίλογος) 
+</VirtualHost>
+
+Αφού αποθηκεύσετε και κλείσετε το αρχείο, ενεργοποιείστε το νέο vhost και απενεργοποιήστε τον προεπιλεγμένο του apache
+
+```
+sudo a2ensite vtigercrmapache
+sudo a2dissite 000-default
+```
+
+Κάντε επανεκκίνηση των υηρεσιών Apache και MySQL
+
+```
+sudo service apache2 restart
+sudo service mysql restart
+```
+
+Τώρα θα πρέπει να ρυθμίσετε τον υπολογιστή σας στο host αρχείο του να μεταφράζει το http://vtiger.businesspi.local στην IP που έχει λάβει (ή θέσατε εσείς) για να να συνδεθείτε στο Vtiger σύμφωνα με τις οδηγίες [[System-Setup Ρύθμιση Στατικής IP και Domain|System Setup#Ρύθμιση-Στατικής-ip-για-το-businesspi]] για να συνδεθείτε στο Vtiger CRM του board σας. 
+
+Αφού συνδεθείτε από τον browser του υπολογιστή σας στο <http://vtiger.businesspi.local> ακολουθήστε τις οδηγίες [[Ρύθμισης του Vtiger|System-Setup#Ρύθμιση-του-vtiger]].
+
+## Επίλογος
+
+Η αγορά του εξοπλισμού στο ελάχιστο, για εταιρικές ανάγκες δεν πρέπει να ξεπερνά τα 100 ευρώ. Ο χρόνος εγκατάστασης του λειτουργικού, η ρύθμιση των υπηρεσιών και των λογισμικών, με τις οδηγίες που περιλαμβάνονται σε αυτό το wiki και ανάλογα με την τεχνογνωσία του αντικειμένου αλλά και την προσωπική του εμπειρία του αναγνώστη δεν θα χρειαστεί να είναι παραπάνω από περίπου 1-2 ώρες.
