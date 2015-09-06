@@ -1,7 +1,7 @@
 # Banana Pi M1
 ![BPI-M1](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/BPI-M1.jpg)
 
-Για τις ανάγκες του έργου έγινε εκτεταμένη έρευνα αγοράς για να επιλέξουμε τον ιδανικό συνδυασμό hardware και software ώστε να πληρεί τις εξής προϋποθέσεις : 
+Για τις ανάγκες του έργου έγινε εκτεταμένη έρευνα αγοράς για να επιλέξουμε τον ιδανικό συνδυασμό hardware και software ώστε να πληρούν τις εξής προϋποθέσεις : 
 
 - Ικανοποιητικές επιδόσεις για συνθήκες μιας μικρής επιχείρησης
 - Συνδεσιμότητα και επεκτασιμότητα του hardware
@@ -11,7 +11,9 @@
 
 ![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/comparison-piboards.jpg)
 
-Έτσι καταλήξαμε ότι η πρώτη έκδοση του έργου BusinessPi να γίνει διαθέσιμη για το **Banana Pi M1**. Παρόλα αυτά η εγκατάσταση των λογισμικών που διαθέτει το BusinessPi μπορεί να γίνει αυτόματα με χρήση του ειδικού λογισμικού που αναπτύξαμε, ανεξάρτητα από το Board ή το λειτουργικό Linux που διαθέτει το Board σας. [Βλέπε Software Stack](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Software-Stack)
+Έτσι καταλήξαμε ότι η πρώτη έκδοση του έργου BusinessPi να γίνει διαθέσιμη για το **Banana Pi M1**. 
+
+Παρόλα αυτά η εγκατάσταση των λογισμικών που διαθέτει το BusinessPi μπορεί να γίνει αυτόματα με χρήση του ειδικού λογισμικού που αναπτύξαμε, ανεξάρτητα από το Board ή το λειτουργικό Linux που διαθέτει το Board σας. [Βλέπε Software Stack](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Software-Stack)
 
 ## Συνοπτική περιγραφή του Banana Pi M1
 
