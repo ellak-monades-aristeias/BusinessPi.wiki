@@ -6,12 +6,14 @@
   - [Υπηρεσίες](#Υπηρεσίες)
   - [Λογισμικό](#Λογισμικό)
     - [VtigerCRM](#vtigercrm)
+
 ---
+
 # Συνοπτική περιγραφή
 
 Το λειτουργικό σύστημα του έργου BusinessPi αποτελείται απο:
-- Bananian Linux (βλέπε [Operating System](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Operating-System))
-- Υπηρεσίες (LAMP)
+- Bananian Linux (βλέπε [[Operating System|Operating System]])
+- Υπηρεσίες
 - Λογισμικό
 
 #### Bananian Linux
@@ -43,6 +45,8 @@
 - screen (terminal multiplexer)
 - bananian-config: ορισμός timezone, locales, hostname, root password, video acceleration, hardware platform, OTG port και επέκταση συστήματος αρχείων (για να ρυθμίσετε το σύστημα αρχείων να καταλαμβάνει όλη την κάρτα SD)
 - bananian-update: αναβάθμιση του Bananian σε νέα έκδοση του λειτουργικού.
+
+Επειδή το έργο απαιτούσε (για λόγους δοκιμών) πολλαπλές και επαναλαμβανόμενες εγκαταστάσεις του Vtiger CRM και Apache/MySQL στο BananaPi, ως μέρος του έργου αναπτύχθηκε λογισμικό που αυτοματοποιεί την λήψη, ρύθμιση των υπηρεσιών και εγκατάσταση του Vtiger στο λειτουργικό σύστημα. Το λογισμικό αυτό, ο αναγνώστης μπορεί να το χρησιμοποιήσει σε οποιοδήποτε σύστημα βασισμένο σε Debian/Ubuntu ανεξάρτητα αν το λειτουργικό σύστημα είναι εγκατεστημένο σε Board, PC, Server ή Εικονική μηχανή. Για περισσότερα επί του θέματος δείτε την ενότητα [Αυτόματη-εγκατάσταση[|System-Setup-(Build)#Αυτόματη-εγκατάσταση]].
 
 ###### VtigerCRM
 
