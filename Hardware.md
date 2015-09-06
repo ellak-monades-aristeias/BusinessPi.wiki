@@ -7,7 +7,11 @@
 - Συνδεσιμότητα και επεκτασιμότητα του hardware
 - Βέλτιστο λόγο αξίας προς τιμή
 
-Έτσι καταλήξαμε ότι η πρώτη έκδοση του έργου BusinessPi να γίνει διαθέσιμη για το **Banana Pi M1**. Παρόλα αυτά η εγκατάσταση των λογισμικών που διαθέτει το BusinessPi μπορεί να γίνει αυτόματα με χρήση του ειδικού λογισμικού που αναπτύξαμε, ανεξάρτητα απο το Board ή το λειτουργικό Linux που διαθέτει το Board σας. [Βλέπε Software Stack](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Software-Stack)
+Αφού αποκλείσαμε κάποια μοντέλα (λόγοι κόστους/διαθεσιμότητας/επιδόσεων) επιλέξαμε και συγκρίναμε τα board που εμφανίζονται στον παρακάτω πίνακα. (Σημείωση η τιμή κόστους είναι ενδεικτική) 
+
+![](https://raw.githubusercontent.com/ellak-monades-aristeias/BusinessPi/master/Images/comparison-piboards.jpg)
+
+Έτσι καταλήξαμε ότι η πρώτη έκδοση του έργου BusinessPi να γίνει διαθέσιμη για το **Banana Pi M1**. Παρόλα αυτά η εγκατάσταση των λογισμικών που διαθέτει το BusinessPi μπορεί να γίνει αυτόματα με χρήση του ειδικού λογισμικού που αναπτύξαμε, ανεξάρτητα από το Board ή το λειτουργικό Linux που διαθέτει το Board σας. [Βλέπε Software Stack](https://github.com/ellak-monades-aristeias/BusinessPi/wiki/Software-Stack)
 
 ## Συνοπτική περιγραφή του Banana Pi M1
 
