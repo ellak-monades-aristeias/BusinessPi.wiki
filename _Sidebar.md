@@ -27,6 +27,7 @@
     - [[Σύνδεση με SSH στο Pi Board|System-Setup#Σύνδεση-με-ssh-στο-pi-board]]
   - [[Πρώτη ρύθμιση|System-Setup#Πρώτη-ρύθμιση]]
     - [[Ρυθμίσεις λειτουργικού συστήματος|System-Setup#Ρυθμίσεις-λειτουργικού-συστήματος]]
+    - [[Ρύθμιση βάσης δεδομένων|System-Setup#Ρύθμιση-βάσης-δεδομένων]]
     - [[Ρύθμιση Στατικής IP για το BusinessPi|System-Setup#Ρύθμιση-Στατικής-ip-για-το-businesspi]]
     - [[Ρύθμιση αναγνώρισης του Domain τοu BusinessPi|System-Setup#Ρύθμιση-αναγνώρισης-του-domain-του-businesspi]]
     - [[Ρύθμιση του Vtiger|System-Setup#Ρύθμιση-του-vtiger]]

@@ -11,9 +11,11 @@ HUMANWINE [Public domain] via [Wikimedia Commons](https://commons.wikimedia.org/
 - [Σύνδεση και πρώτη εκκίνηση](#Σύνδεση-και-πρώτη-εκκίνηση)
   - [Εύρεση IP του Pi board](#Εύρεση-ip-του-pi-board)
   - [Σύνδεση με SSH στο Pi Board](#Σύνδεση-με-ssh-στο-pi-board)
+    - [Ρυθμίσεις SSH](#Ρυθμίσεις-ssh)
 - [Πρώτη ρύθμιση](#Πρώτη-ρύθμιση)
   - [Ρύθμιση του BusinessPi](#Ρύθμιση-του-businesspi)
     - [Ρυθμίσεις λειτουργικού συστήματος](#Ρυθμίσεις-λειτουργικού-συστήματος)
+    - [Ρύθμιση βάσης δεδομένων](#Ρύθμιση-βάσης-δεδομένων)
     - [Ρύθμιση Στατικής IP για το BusinessPi](#Ρύθμιση-Στατικής-ip-για-το-businesspi)
     - [Ρύθμιση αναγνώρισης του Domain τοu BusinessPi](#Ρύθμιση-αναγνώρισης-του-domain-του-businesspi)
   - [Ρύθμιση του Vtiger](#Ρύθμιση-του-vtiger)
@@ -112,6 +114,7 @@ salih@debian:~$ ssh root@10.3.2.40
 ssh: connect to host 10.3.2.40 port 22: Connection refused
 
 salih@debian:~$ ssh root@10.3.2.88
+
 The authenticity of host '10.3.2.88 (10.3.2.88)' can't be established.
 RSA key fingerprint is SHA256:epMOnf1ENl7M6FaSd1Qkvsu9bvx6k2v20mSnYX8E.
 Are you sure you want to continue connecting (yes/no)? yes (εδώ πληκτρολογείτε yes και πατάτε enter)
@@ -128,10 +131,77 @@ Any questions? Read the FAQ first: https://www.bananian.org/faq
 Run 'bananian-config' to set up Bananian Linux
 Run 'bananian-update' to check for distribution updates
 ------------------------------------------------------------------------
-root@bananapi ~ #
+root@vtiger ~ #
 ```
 
 Εφόσον δείτε την επιστροφή `root@bananapi ~ #` είστε πλέον συνδεδεμένοι στο λειτουργικό σύστημα του Pi board σας, όπου μπορείτε να εκτελείτε όλες τις διαθέσιμες εργασίες που παρέχει ένα [Debian GNU/Linux](https://www.debian.org/index.el.html) λειτουργικό σύστημα.
+
+#### Ρυθμίσεις SSH
+
+Eίναι συμαντικό να αλλάξετε το port στο οποίο συνδέεστε μέσω ssh, να δημιουργήσετε εκ νέου κλειδιά κρυπτογραφημένης σύνδεσης και να εγκαταστίσετε κάποιον διαχειριστή firewall:
+
+Για την ρύθμιση του SSH port:
+
+```
+root@vtiger ~ # nano /etc/ssh/sshd_config
+```
+και αλάξτε στην γραμμή `Port 22` την 22 σε διαφορετική. Έπειτα κάντε επανεκκίνηση την υπηρεσία SSH:
+
+```
+root@vtiger ~ # invoke-rc.d ssh restart
+```
+
+Έτσι την επόμενη φορά που θα συνδεθείτε χρησιμοποιήστε το νέο port με την παράμετρο `-p <νέα τιμή>` 
+
+Για την δημιουργία κλειδιών επαναρυθμίστε:
+
+```
+root@vtiger ~ # rm -v /etc/ssh/ssh_host_*
+root@vtiger ~ # dpkg-reconfigure openssh-server
+
+Creating SSH2 RSA key; this may take some time ...
+[ ok ] Restarting OpenBSD Secure Shell server: sshd.
+```
+
+Αφού δημιουργηθούν νέα κλειδιά, αποσυσνδεθείτε απο το board και αφαιρέστε απο τον υπολογιστή σας τα παλιά κλειδιά διότι σε διαφορετική περίπτωση όταν θα προσπαθήσετε να συνδεθείτε θα δείτε το παρακάτω μήνυμα με το οποίο αποτυγχάνεται η πιστοποίηση κλειδιών κρυπτογράφησης.:
+
+```
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the RSA key sent by the remote host is
+SHA256:jhagsdsjdasd47163817897098029ysdsd/g.
+Please contact your system administrator.
+Add correct host key in /home/salih/.ssh/known_hosts to get rid of this message.
+Offending RSA key in /home/salih/.ssh/known_hosts:9
+  remove with: ssh-keygen -f "/home/salih/.ssh/known_hosts" -R [10.3.2.88]
+RSA host key for [10.3.2.88] has changed and you have requested strict checking.
+Host key verification failed.
+```
+
+Η αφαίρεση μπορεί να γίνει με δυο τρόπους:
+
+```
+ssh-keygen -R <ip-to-board>
+```
+
+ή εναλλακτικά δείτε στο μήνυμα την γραμμή `Οffending RSA key in /home/salih/.ssh/known_hosts:9` ανοίξτε το αρχείο `known_hosts` και αφαιρέστε την αντίστοιχη εγγραφή με τον παρακάτω τρόπο: 
+
+```
+vi +9 .ssh/known_hosts
+```
+Πατήστε `dd` για να διαγράψετε την γραμμή. Αποθηκεύστε και κλείστε με `:wq`
+
+Τέλος σας συνιστούμε να εγκαταστισετε και να ρυθμίστε κάποιον διαχειριστή των iptables (π.χ. shorewall, ufw κλπ) που σας βολεύει και να το ρυθμίσετε να δέχετε την νέα τιμή του Port για SSH που βάλατε παραπάνω.
+
+Περισσότερα για σχετικά με τις ρυθμίσεις SSH και Firewall/iptables δείτε στους επίσημους οδηγούς του Debian:
+ 
+- https://wiki.debian.org/SSH#Securing
+- https://wiki.debian.org/DebianFirewall
+- https://wiki.debian.org/iptables
 
 # Πρώτη ρύθμιση
 
@@ -166,6 +236,22 @@ bananian-config
 
 Η ρύθμιση έχει ολοκληρωθεί. 
 
+#### Ρύθμιση βασης δεδομένων
+
+Για την πρώτη ρύθμιση της βάσης δεδομένων MySQL μπορείτε να εκτελέσετε τον οδηγό:
+
+```
+mysql_secure_installation
+```
+
+o κωδικός σύνδεσης για τον **root** της βάσης δεδομένων είναι **businesspi**. Απαντήστε με `Υ` σε όλες τις ερωτήσεις.
+
+Μια καλή πρακτική είναι να δημιουργίσετε εναν νέο χρήστη της MySQL με σκοπό να τον χρησιμοποιείσετε ως χρήστη της βάσης δεδομένων για τις ρυθμίσεις του Vtiger που θα δούμε παρακάτω. Σε περίπτωση που θέλετε να δημιουργήστε χρήστη/βάση απο πριν μπορείτε να χρησιμοποιείσετε έναν εύχρηστο διαχείριση της MySQL (π.χ. μπορείτε να εγκαταστίστε `phpMyAdmin` ή `mysql-workbench`). Σχετικά με αυτά μπορείτε να διαβάσετε στους επίσημους οδηγούς τους:
+
+- https://wiki.debian.org/MySql
+- https://www.mysql.com/products/workbench/
+- https://www.phpmyadmin.net/
+
 #### Ρύθμιση Στατικής IP για το BusinessPi
 
 Πριν όμως κάνουμε επανεκκίνηση το σύστημα θα πρέπει να ρυθμίσουμε μια στατική IP ώστε να μην χρειάζεται κάθε φορά να ψάχνουμε την IP του board μας επειδή ο DHCP λαμβάνει αυτόματα την IP απο το rooter μας.  
@@ -188,10 +274,15 @@ auto eth0
 iface eth0 inet static
         address 192.168.10.200 
         netmask 255.255.255.0
+	network 192.168.10.0
+	broadcast 192.168.10.255
         gateway 192.168.10.1
+	#οι dns-* επιλογές ρυθμίζονται απο το πακέτο resolvconf, εφόσον είναι εκγατεστημένα
+	dns-nameservers 192.168.10.1
+	dns-search vtiger.businesspi.local
 ``` 
 
-Για την τιμή που θα βάλετε στην **address**, **netmask** και **gateway** θα πρέπει να δείτε ποιες είναι οι σωστές από τις ρυθμίσεις του router σας ή απο τον υπολογιστή σας (πληροφορίες δικτύου). Θα πρέπει να προσέξετε να μην βάλετε κάποια IP στην τιμή `address` που ήδη έχει ανατεθεί σε άλλη συσκευή στο δίκτυό σας για να μην προκληθεί διένεξη των διευθύνσεων. 
+Για τις τιμές που θα βάλετε στα αντίστοιχα πεδία θα πρέπει να δείτε ποιες είναι οι σωστές από τις ρυθμίσεις του router σας ή απο τον υπολογιστή σας (πληροφορίες δικτύου). Θα πρέπει να προσέξετε να μην βάλετε κάποια IP στην τιμή `address` που ήδη έχει ανατεθεί σε άλλη συσκευή στο δίκτυό σας για να μην προκληθεί διένεξη των διευθύνσεων. 
 
 Αποθηκεύστε το αρχείο και κλείστε το. Μια τελευταία ρύθμιση είναι να προσθέσετε την στατική IP και στο `/etc/hosts` αρχείο.
 
