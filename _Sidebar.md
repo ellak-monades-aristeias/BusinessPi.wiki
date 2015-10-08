@@ -43,10 +43,10 @@
     - [[Χειροκίνητη εγκατάσταση|System-Setup-(Build)#Χειροκίνητη-εγκατάσταση]]
   - [[Επίλογος|System-Setup-(Build)#Επίλογος]]
 - [[System Setup (Customization)]]
-  - [Εισαγωγή|System-Setup-(Customization)#Εισαγωγή)
-  - [[Εργαλεία και Μεθοδολογία|System-Setup-(Customization)#Εργαλεία-και-Μεθοδολογία)
-    - [[Προετοιμασία του υπολογιστή|System-Setup-(Customization)#Προετοιμασία-του-υπολογιστή)
-    - [[Λήψη βάσης|System-Setup-(Customization)#Λήψη-βάσης)
-    - [[Εύρεση κατατμήσεων|System-Setup-(Customization)#Εύρεση-κατατμήσεων)
-    - [[Ολοκλήρωση|System-Setup-(Customization)#Ολοκλήρωση)
-  - [Αντιμετώπιση σφαλμάτων|System-Setup-(Customization)#Αντιμετώπιση-σφαλμάτων)
+  - [[Εισαγωγή|System-Setup-(Customization)#Εισαγωγή]]
+  - [[Εργαλεία και Μεθοδολογία|System-Setup-(Customization)#Εργαλεία-και-Μεθοδολογία]]
+    - [[Προετοιμασία του υπολογιστή|System-Setup-(Customization)#Προετοιμασία-του-υπολογιστή]]
+    - [[Λήψη βάσης|System-Setup-(Customization)#Λήψη-βάσης]]
+    - [[Εύρεση κατατμήσεων|System-Setup-(Customization)#Εύρεση-κατατμήσεων]]
+    - [[Ολοκλήρωση|System-Setup-(Customization)#Ολοκλήρωση]]
+  - [[Αντιμετώπιση σφαλμάτων|System-Setup-(Customization)#Αντιμετώπιση-σφαλμάτων]]
